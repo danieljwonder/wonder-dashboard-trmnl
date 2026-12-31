@@ -1,0 +1,77 @@
+{
+  "timezone": "Europe/London",
+  "town": "Foxbridge",
+  "runs": {
+    "Mon": [
+      [
+        "08:20",
+        "Alex"
+      ],
+      [
+        "15:15",
+        "Sam"
+      ]
+    ],
+    "Tue": [
+      [
+        "08:20",
+        "Alex"
+      ],
+      [
+        "15:15",
+        "Sam"
+      ]
+    ],
+    "Wed": [
+      [
+        "08:20",
+        "Alex"
+      ],
+      [
+        "15:15",
+        "Sam"
+      ]
+    ],
+    "Thu": [
+      [
+        "08:20",
+        "Alex"
+      ],
+      [
+        "15:15",
+        "Sam"
+      ]
+    ],
+    "Fri": [
+      [
+        "08:20",
+        "Alex"
+      ],
+      [
+        "15:15",
+        "Sam"
+      ]
+    ]
+  },
+  "exceptions": {
+    "2027-04-02": "School closed"
+  },
+  "dinners": {
+    "2027-03-15": "Lemon chicken with rice"
+  },
+  "collection": {
+    "first": "2027-03-17",
+    "cycle": [
+      "Recycling",
+      "General waste"
+    ]
+  },
+  "quotes": [
+    "Leave a little room for the unexpected.",
+    "The best part of a walk is the detour.",
+    "A good day to plant something."
+  ],
+  "calendar_url": "",
+  "weather": null,
+  "webhook": ""
+}

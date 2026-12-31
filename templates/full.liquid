@@ -1,0 +1,27 @@
+<div class="layout wonder-layout">
+    <header class="wonder-header"><h1>{{ date | escape }}</h1><span>{{ town | escape }}</span></header>
+    <div class="wonder-columns">
+      <section class="wonder-left" aria-label="Family schedule and dinners">
+        <div class="wonder-run">
+          {% for leg in school.legs %}<div><span class="wonder-label">{{ leg.label | escape }}</span><strong>{{ leg.time | escape }}</strong><b>{{ leg.adult | escape }}</b></div>{% endfor %}
+          {% if school.legs.size == 0 %}<strong class="wonder-empty">{{ school.note | escape }}</strong>{% endif %}
+        </div>
+        {% if school.legs.size > 0 and school.note == 'Date override' %}<div class="wonder-note">{{ school.note | escape }}</div>{% endif %}
+        <div class="wonder-next"><span class="wonder-label">Tonight’s dinner</span><b>{{ tonight | escape }}</b></div>
+        <div class="wonder-meals wonder-agenda">
+        {% for item in events limit:5 %}<div class="wonder-meal{% if item.today %} wonder-tonight{% endif %}"><b>{{ item.day | escape }}</b><i>{{ item.date | escape }}</i><span>{{ item.name | escape }}</span><small>{{ item.time | escape }}</small></div>{% endfor %}
+        {% if events.size == 0 %}<div class="wonder-empty">{% if calendar_stale %}Calendar unavailable{% else %}No upcoming events{% endif %}</div>{% endif %}
+        </div>
+      </section>
+      <section class="wonder-right" aria-label="Weather and collection">
+        <div class="wonder-temp">{{ weather.temp | escape }}°</div>
+        <div class="wonder-summary">{{ weather.summary | escape }}</div>
+        <div class="wonder-note">{{ weather.freshness | escape }}</div>
+        <div class="wonder-night{% if weather.advisory %} wonder-alert{% endif %}">{% if weather.advisory %}<b>COVER PLANTS</b>{% endif %}<span>{{ weather.overnight | escape }}</span><small>18:00–08:00 · local time{% if weather.advisory %}<br>Cold advisory, not frost certainty{% endif %}</small></div>
+        <div class="wonder-bins"><b>{{ bins.when | escape }}</b><span>{{ bins.what | escape }}</span></div>
+        <div class="wonder-forecast">{% for f in weather.forecast %}<div><b>{{ f.day | escape }}</b><span>{{ f.high | escape }}°/{{ f.low | escape }}°</span><small>{{ f.summary | escape }}</small></div>{% endfor %}{% if weather.forecast.size == 0 %}<span>Forecast unavailable</span>{% endif %}</div>
+      </section>
+    </div>
+    <div class="wonder-status">{{ source | escape }}{% if warning != '' %} · {{ warning | escape }}{% endif %}</div>
+  </div>
+<div class="title_bar wonder-footer"><span>{{ quote | escape }}</span><span>{{ updated | escape }}</span></div>

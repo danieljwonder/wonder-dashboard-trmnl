@@ -1,0 +1,44 @@
+<style>
+/* Scoped overrides atop official TRMNL framework 3.4.6, fixed OG 800×480. */
+.view:has(>.wonder-layout),.wonder-layout,.wonder-layout *,.wonder-footer{box-sizing:border-box}
+.view:has(>.wonder-layout){width:800px;height:480px;padding:12px;gap:0;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;display:flex;flex-direction:column}
+.view.view--full>.layout.wonder-layout{width:100%;padding:0 8px!important;margin-bottom:0!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:1;min-height:0;gap:0}
+.wonder-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;height:48px;flex:none}
+.wonder-header h1{font-size:34px;line-height:40px;font-weight:800;margin:0;white-space:nowrap}
+.wonder-header>span{font-size:19px;font-weight:700}
+.wonder-columns{display:grid;grid-template-columns:440px 1fr;grid-template-rows:minmax(0,1fr);gap:16px;flex:1;min-height:0;padding-top:10px}
+.wonder-left{display:flex;flex-direction:column;min-width:0}
+.wonder-run{border:2px solid #000;border-radius:9px;display:flex;height:68px;flex:none}
+.wonder-run>div{flex:1;position:relative;padding:5px 10px;min-width:0}
+.wonder-run>div+div{border-left:2px solid #000}
+.wonder-run strong{font-size:25px;line-height:27px;display:block}
+.wonder-run b{position:absolute;right:8px;bottom:8px;font-size:19px}
+.wonder-label{font-size:16px;font-weight:800;letter-spacing:1px;text-transform:uppercase;display:block}
+.wonder-note{font-size:12px;line-height:17px;min-height:17px}
+.wonder-next{height:65px;flex:none;border:2px solid #000;border-radius:8px;padding:4px 9px;position:relative}
+.wonder-next .wonder-label{display:inline-block;margin-right:8px}
+.wonder-next strong{font-size:17px;line-height:21px}
+.wonder-next>b{display:block;font-size:22px;line-height:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wonder-meals{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:5px}
+.wonder-meal{flex:1;min-height:0;display:flex;align-items:center;gap:9px;padding:0 9px;border-top:2px solid #000;font-size:20px;line-height:25px;font-weight:700}
+.wonder-meal>b{width:48px;flex:none}.wonder-meal>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wonder-meal small{font-size:12px;margin-left:auto;flex:none}.wonder-tonight{background:#000;color:#fff;border-radius:6px}.wonder-tonight+div{border-top-color:transparent}
+.wonder-right{border-left:2px solid #000;padding-left:16px;display:flex;flex-direction:column;min-width:0}
+.wonder-temp{font-size:54px;line-height:62px;font-weight:800}.wonder-summary{font-size:20px;line-height:24px;font-weight:700}
+.wonder-night{margin-top:6px;padding:6px 9px;border:2px solid #000;border-radius:7px;display:flex;flex-direction:column;gap:2px}
+.wonder-night b{font-size:23px;line-height:24px}.wonder-night span{font-size:20px;line-height:24px;font-weight:700}.wonder-night small{font-size:12px;line-height:13px}.wonder-alert{background:#000;color:#fff}
+.wonder-bins{margin-top:auto;border:2px solid #000;border-radius:7px;padding:6px 9px;display:flex;flex-direction:column;font-size:19px;line-height:23px}
+.wonder-forecast{display:flex;justify-content:space-between;border-top:2px solid #000;padding-top:8px;margin-top:9px;min-height:70px;flex:none;gap:4px}
+.wonder-forecast>div{display:flex;flex-direction:column;text-align:center;flex:1;min-width:0;font-size:19px;line-height:23px}.wonder-forecast small{font-size:11px;line-height:14px}
+.wonder-status{font-size:11px;line-height:16px;height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+.view>.title_bar.wonder-footer{flex:none;margin-top:6px;height:31px;min-height:31px;width:100%;padding:0 10px;background:#000;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:18px;font-weight:700}
+.wonder-footer>span{white-space:nowrap}.wonder-empty{font-size:22px;padding:15px 9px}
+.wonder-agenda .wonder-meal{padding:0 6px;gap:8px;font-size:19px;max-height:42px;line-height:24px}
+.wonder-agenda .wonder-meal>b{width:44px;font-size:17px}.wonder-agenda .wonder-meal>i{font-style:normal;width:65px;white-space:nowrap;flex:none;font-size:16px}
+.wonder-agenda .wonder-meal>small{font-size:17px;font-weight:700;text-align:right;white-space:nowrap}
+.wonder-agenda .wonder-meal>span{letter-spacing:normal;font-size:19px}
+.wonder-next{margin-top:5px}
+.wonder-footer>span:first-child,.wonder-header>span,.wonder-bins span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wonder-footer>span:last-child{flex:none}
+.wonder-run b{max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
