@@ -8,6 +8,15 @@ One full-screen household planner for the **800 × 480 TRMNL OG**. The picture i
 
 A Python script prepares the display fields. A hosted TRMNL private plugin renders them using two Liquid templates. No AI service is needed. A calendar and weather are optional.
 
+## Which display?
+
+I use a [Seeed Studio reTerminal E1001](https://www.seeedstudio.com/reTerminal-E1001-p-6534.html). It has the same 7.5-inch, 800 × 480 screen format as the [TRMNL OG](https://shop.trmnl.com/products/trmnl), so the same layout fits both.
+
+- **TRMNL OG:** Check whether you already have [Developer Edition](https://shop.trmnl.com/products/developer-edition). You need private plugin access for this dashboard.
+- **Seeed E1001:** Follow [Seeed’s TRMNL firmware guide](https://wiki.seeedstudio.com/reterminal_e10xx_trmnl/). To use TRMNL’s hosted service, you’ll need a [BYOD licence](https://shop.trmnl.com/products/byod). It’s a one-time purchase per device and [includes private plugin access](https://docs.trmnl.com/go/diy/byod). You don’t need to buy Developer Edition as well.
+
+You can try the local preview without buying hardware or a licence.
+
 ## Try it without a device
 
 On macOS or Linux, open a terminal in this repository with Python 3.12 or newer installed:
@@ -27,7 +36,19 @@ Open `demo.html` in a browser. The demo uses a fixed date, no accounts and no we
 
 [Follow the setup guide](docs/setup.md) to create a private configuration, connect a read-only iCalendar feed, add a forecast, install the templates and schedule updates. Start with a calendar created specifically for the display. **Event titles are visible on the device and sent to TRMNL** when you publish.
 
-## Change the layout
+## Make it yours
+
+What do you find yourself asking every morning? Start there. If nobody in your house does a school run, give that space to the next bus, the tide times or whose turn it is to walk the dog.
+
+Feel free to give this repo to your coding agent and ask it to remix the dashboard. Here’s a prompt to get started:
+
+> Read the README and run the demo. Ask me what I want to know at a glance, what I’d happily leave off the screen and where that information comes from. Then adapt the dashboard in a local copy. Use fictional data, run the tests and show me an 800 × 480 preview before connecting any accounts or sending anything to TRMNL.
+
+Share the repo, not your private config, calendar link or webhook.
+
+In New Zealand? The dashboard uses Open-Meteo out of the box. If you’d prefer a local forecast model, [here’s where to start with MetService](docs/setup.md#using-metservice-in-new-zealand).
+
+### Where to make changes
 
 - [Shared](templates/shared.liquid) controls typography, spacing and contrast.
 - [Full](templates/full.liquid) controls what appears on screen. Keep the `escape` filters on dynamic fields.

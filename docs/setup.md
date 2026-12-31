@@ -39,6 +39,14 @@ The next five starts in a 31-day window appear in time order. Timed events disap
 
 Open-Meteo receives the coordinates and timezone. The screen shows model estimates in °C, the next three days and the lowest hourly forecast from 18:00 up to but not including 08:00 local time. Before 08:00 the interval starts yesterday. A forecast of 3°C or below triggers a plant reminder, not a frost prediction. Missing overnight hours disable that forecast rather than silently overstating the low.
 
+### Using MetService in New Zealand
+
+Open-Meteo works in New Zealand without any code changes. If you want to use [MetService’s local models](https://data.metservice.com/), its [Point Forecast API](https://developer.metservice.com/docs/api-catalog/point-forecast-api/) offers hourly forecasts. This is a customisation, not a setting in `example.json`.
+
+Start with `forecast()` in [dashboard.py](../dashboard.py). Keep its return fields so the templates still work. Use `Pacific/Auckland` for mainland New Zealand, convert timestamps to local time before grouping days and check the temperature units. Test the overnight low across both daylight saving changes, including a night with missing data.
+
+The API requires a key. Check access terms and pricing before connecting. Keep the key outside Git and send it only to the MetService API in the `x-api-key` header. Use fictional responses while developing. If you switch providers, update the on-screen weather credit and README attribution too.
+
 ## 3. Check the data locally
 
 ```sh
@@ -49,6 +57,8 @@ python dashboard.py --config "$work/config.json" --preview "$work/check.html"
 Open `check.html`. These commands read any enabled sources but do not contact the TRMNL webhook. Use a new filename for each preview. A preview contains private text, even when it looks like a screenshot. Shorten labels if an ellipsis hides something important.
 
 ## 4. Install on TRMNL
+
+Check [which licence your display needs](../README.md#which-display) before you start. For the Seeed reTerminal E1001, follow the [BYOD setup steps](https://docs.trmnl.com/go/diy/byod) to claim the device and register its MAC address. Select the E1001 device model in your account. The OG dimensions below describe the layout, not the firmware to install.
 
 1. In a TRMNL account with private plugin access, create a **Private Plugin** using **Webhook**. Leave pushed-data sharing off. Use the OG 800 × 480 full-screen layout, framework 3.4.6, dark mode off and **Remove Bleed Margin** on. The template adds its own inset.
 2. Paste the contents of [shared.liquid](../templates/shared.liquid) into **Shared** and [full.liquid](../templates/full.liquid) into **Full**. Save both. Do not paste the local HTML or add screen wrappers. An empty preview before the first upload is normal.
